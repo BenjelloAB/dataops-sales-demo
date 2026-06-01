@@ -1,0 +1,49 @@
+[0m02:32:54.604630 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE79110A10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE791D2550>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE79127AD0>]}
+
+
+============================== 02:32:54.886642 | 2e209d42-29a8-43bd-82ff-e3905b1f814a ==============================
+[0m02:32:54.886642 [info ] [MainThread]: Running with dbt=1.11.11
+[0m02:32:54.889619 [debug] [MainThread]: running dbt with arguments {'static_parser': 'True', 'no_print': 'None', 'version_check': 'True', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'target_path': 'None', 'printer_width': '80', 'write_json': 'True', 'introspect': 'True', 'log_cache_events': 'False', 'empty': 'None', 'cache_selected_only': 'False', 'fail_fast': 'False', 'debug': 'False', 'log_format': 'default', 'profiles_dir': '.', 'send_anonymous_usage_stats': 'True', 'quiet': 'False', 'warn_error': 'None', 'partial_parse': 'True', 'indirect_selection': 'eager', 'invocation_command': 'dbt debug --profiles-dir .', 'use_colors': 'True', 'use_experimental_parser': 'False', 'log_path': 'F:\\mlops\\tp_chapitre2_pipeline\\dbt_pipeline\\logs'}
+[0m02:32:55.591621 [info ] [MainThread]: dbt version: 1.11.11
+[0m02:32:55.605626 [info ] [MainThread]: python version: 3.11.3
+[0m02:32:55.607620 [info ] [MainThread]: python path: F:\mlops\tp_chapitre2_pipeline\.venv\Scripts\python.exe
+[0m02:32:55.610619 [info ] [MainThread]: os info: Windows-10-10.0.19045-SP0
+[0m02:32:55.639619 [error] [MainThread]: Encountered an error:
+argument of type 'NoneType' is not iterable
+[0m02:32:55.732620 [error] [MainThread]: Traceback (most recent call last):
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\cli\requires.py", line 182, in wrapper
+    result, success = func(*args, **kwargs)
+                      ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\cli\requires.py", line 128, in wrapper
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\cli\main.py", line 425, in debug
+    results = task.run()
+              ^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\task\debug.py", line 114, in run
+    load_profile_status: SubtaskStatus = self._load_profile()
+                                         ^^^^^^^^^^^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\task\debug.py", line 205, in _load_profile
+    profile: Profile = Profile.render(
+                       ^^^^^^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\config\profile.py", line 404, in render
+    return cls.from_raw_profiles(
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\config\profile.py", line 370, in from_raw_profiles
+    return cls.from_raw_profile_info(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\config\profile.py", line 316, in from_raw_profile_info
+    target_name, profile_data = cls.render_profile(
+                                ^^^^^^^^^^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\config\profile.py", line 282, in render_profile
+    raw_profile_data = cls._get_profile_data(raw_profile, profile_name, target_name)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "F:\mlops\tp_chapitre2_pipeline\.venv\Lib\site-packages\dbt\config\profile.py", line 207, in _get_profile_data
+    if target_name not in outputs:
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^
+TypeError: argument of type 'NoneType' is not iterable
+
+[0m02:32:55.738644 [debug] [MainThread]: Command `dbt debug` failed at 02:32:55.737619 after 1.90 seconds
+[0m02:32:55.740629 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE7A23DE10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE72303010>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x000001FE791DF8D0>]}
+[0m02:32:55.741619 [debug] [MainThread]: Flushing usage events
+[0m02:32:56.583617 [debug] [MainThread]: An error was encountered while trying to flush usage events
