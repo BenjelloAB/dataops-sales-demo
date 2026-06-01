@@ -4,3 +4,8 @@ target/
 dbt_packages/
 *.duckdb
 /temp
+*.log
+logs/
+./dbt_pipeline/logs/
+./dbt_pipeline/logs/*
+dbt_pipeline/logs/*
